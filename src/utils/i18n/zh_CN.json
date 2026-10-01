@@ -607,5 +607,23 @@
   },
   "SelectManagedUser": {
     "One": "选择托管用户"
+  },
+  "Members": {
+    "One": "成员"
+  },
+  "GroupMembers": {
+    "One": "群组成员"
+  },
+  "SelectMembers": {
+    "One": "选择要添加的成员"
+  },
+  "AddMember": {
+    "One": "添加成员"
+  },
+  "Remove": {
+    "One": "移除"
+  },
+  "ConfirmRemoveMember": {
+    "One": "确认将「{param}」移出该群组？"
   }
 }

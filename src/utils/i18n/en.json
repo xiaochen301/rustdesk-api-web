@@ -591,5 +591,23 @@
   },
   "SelectManagedUser": {
     "One": "Select a managed user"
+  },
+  "Members": {
+    "One": "Members"
+  },
+  "GroupMembers": {
+    "One": "Group Members"
+  },
+  "SelectMembers": {
+    "One": "Select members to add"
+  },
+  "AddMember": {
+    "One": "Add Member"
+  },
+  "Remove": {
+    "One": "Remove"
+  },
+  "ConfirmRemoveMember": {
+    "One": "Remove \"{param}\" from this group?"
   }
 }
