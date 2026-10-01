@@ -625,5 +625,47 @@
   },
   "ConfirmRemoveMember": {
     "One": "确认将「{param}」移出该群组？"
+  },
+  "Dashboard": {
+    "One": "工作台"
+  },
+  "TotalDevices": {
+    "One": "设备总数"
+  },
+  "OnlineNow": {
+    "One": "在线 {param}"
+  },
+  "TotalUsers": {
+    "One": "用户总数"
+  },
+  "ManagedNow": {
+    "One": "托管 {param}"
+  },
+  "ModeBreakdown": {
+    "One": "集中 {param} · 平权 {param2}"
+  },
+  "ForHandle": {
+    "One": "待处理"
+  },
+  "AllHandled": {
+    "One": "已全部处理"
+  },
+  "RecentLogins": {
+    "One": "最近登录"
+  },
+  "QuickActions": {
+    "One": "快速操作"
+  },
+  "NoData": {
+    "One": "暂无数据"
+  },
+  "Client": {
+    "One": "客户端"
+  },
+  "Time": {
+    "One": "时间"
+  },
+  "UserGroup": {
+    "One": "用户组"
   }
 }

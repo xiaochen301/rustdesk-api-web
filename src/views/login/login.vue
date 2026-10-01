@@ -109,7 +109,7 @@
     const res = await userStore.login(form).catch(e => e)
     if (!res.code) {
       ElMessage.success(T('LoginSuccess'))
-      router.push({ path: redirect || '/', replace: true })
+      router.push({ path: redirect || '/dashboard', replace: true })
       return
     }
     if (res.code === 110) {
@@ -177,7 +177,7 @@
         // 删除code，确保跳转之前对code进行清楚
         removeCode()
         ElMessage.success(T('LoginSuccess'))
-        router.push({ path: redirect || '/', replace: true })
+        router.push({ path: redirect || '/dashboard', replace: true })
       }
     } else {
       // 如果code不存在, 现实登陆页面

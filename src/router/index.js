@@ -48,15 +48,35 @@ export const asyncRoutes = [
   //
   //   ],
   // },
+  // XC: 首屏工作台（登录落地页）+ 根路径重定向
+  {
+    path: '/',
+    redirect: '/dashboard',
+    meta: { hide: true },
+  },
+  {
+    path: '/dashboard',
+    name: 'Dashboard',
+    meta: { title: 'Dashboard', icon: 'HomeFilled' },
+    component: () => import('@/layout/index.vue'),
+    children: [
+      {
+        path: '',
+        name: 'DashboardIndex',
+        meta: { title: 'Dashboard', icon: 'HomeFilled' },
+        component: () => import('@/views/dashboard/index.vue'),
+      },
+    ],
+  },
   {
     path: '/my',
     name: 'My',
-    redirect: '/',
+    redirect: '/my/info',
     meta: { title: 'My', icon: 'UserFilled' },
     component: () => import('@/layout/index.vue'),
     children: [
       {
-        path: '/',
+        path: 'info',
         name: 'MyInfo',
         meta: { title: 'Userinfo', icon: 'User' /*keepAlive: true*/ },
         component: () => import('@/views/my/info.vue'),

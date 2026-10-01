@@ -609,5 +609,47 @@
   },
   "ConfirmRemoveMember": {
     "One": "Remove \"{param}\" from this group?"
+  },
+  "Dashboard": {
+    "One": "Dashboard"
+  },
+  "TotalDevices": {
+    "One": "Total Devices"
+  },
+  "OnlineNow": {
+    "One": "{param} online"
+  },
+  "TotalUsers": {
+    "One": "Total Users"
+  },
+  "ManagedNow": {
+    "One": "{param} managed"
+  },
+  "ModeBreakdown": {
+    "One": "Central {param} · Equal {param2}"
+  },
+  "ForHandle": {
+    "One": "Pending"
+  },
+  "AllHandled": {
+    "One": "All handled"
+  },
+  "RecentLogins": {
+    "One": "Recent Logins"
+  },
+  "QuickActions": {
+    "One": "Quick Actions"
+  },
+  "NoData": {
+    "One": "No Data"
+  },
+  "Client": {
+    "One": "Client"
+  },
+  "Time": {
+    "One": "Time"
+  },
+  "UserGroup": {
+    "One": "User Groups"
   }
 }
