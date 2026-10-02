@@ -82,11 +82,6 @@
             <span>{{ T('StrayPeer') }}</span>
             <el-icon :size="12" class="go"><ArrowRight /></el-icon>
           </div>
-          <div class="quick-item" @click="$router.push('/user/peer')">
-            <el-icon :size="16"><Monitor /></el-icon>
-            <span>{{ T('PeerManage') }}</span>
-            <el-icon :size="12" class="go"><ArrowRight /></el-icon>
-          </div>
         </div>
       </div>
     </div>

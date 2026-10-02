@@ -651,5 +651,14 @@
   },
   "UserGroup": {
     "One": "User Groups"
+  },
+  "NotFound": {
+    "One": "Page Not Found"
+  },
+  "NotFoundDesc": {
+    "One": "The page you visited does not exist or has been removed"
+  },
+  "BackToDashboard": {
+    "One": "Back to Dashboard"
   }
 }

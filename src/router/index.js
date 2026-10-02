@@ -15,6 +15,8 @@ const constantRoutes = [
   },
   {
     path: '/404',
+    name: '404',
+    meta: { title: 'NotFound' },
     component: () => import('@/views/error-page/404.vue'),
     hidden: true,
   },
