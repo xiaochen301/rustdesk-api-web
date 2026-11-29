@@ -1,64 +1,89 @@
 <template>
   <div>
-    <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="80px">
-        <el-form-item :label="T('User')">
-          <el-select v-model="listQuery.user_id" clearable>
-            <el-option
-                v-for="item in allUsers"
-                :key="item.id"
-                :label="item.username"
-                :value="item.id"
-            ></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
-        </el-form-item>
-      </el-form>
-    </el-card>
-    <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" align="center" width="50"/>
-        <el-table-column prop="id" label="ID" align="center" width="100"/>
-        <el-table-column :label="T('User')" align="center" width="120">
-          <template #default="{row}">
-            <span v-if="row.user_id"> <el-tag>{{ allUsers?.find(u => u.id === row.user_id)?.username }}</el-tag> </span>
+    <PageHeader />
+
+    <div class="xc-panel xc-search">
+      <XcSearchBar :items="searchItems" :model="listQuery" @search="handlerQuery" @reset="onReset" />
+    </div>
+
+    <div class="xc-panel xc-list">
+      <div class="xc-toolbar">
+        <div class="xc-toolbar__left">
+          <template v-if="multipleSelection.length">
+            <span class="xc-toolbar__count">{{ T('SelectedItems', { param: String(multipleSelection.length) }) }}</span>
+            <el-button size="small" plain type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
           </template>
-        </el-table-column>
-        <el-table-column prop="peer_id" :label="T('Peer')" align="center"/>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
-        <el-table-column :label="`${T('ExpireTime')} (${T('Second')})`" prop="expire" align="center">
-          <template #default="{row}">
-            <el-tag :type="expired(row)?'info':'success'">{{ row.expire ? row.expire : T('Forever') }}</el-tag>
+        </div>
+        <div class="xc-toolbar__right">
+          <el-tooltip :content="T('Refresh')" placement="top">
+            <el-button circle text @click="getList">
+              <el-icon :size="16"><Refresh /></el-icon>
+            </el-button>
+          </el-tooltip>
+          <XcColumns :columns="columns" />
+        </div>
+      </div>
+      <div class="xc-list__body">
+        <el-table
+          class="xc-table"
+          :data="listRes.list"
+          v-loading="listRes.loading"
+          @selection-change="handleSelectionChange"
+        >
+          <el-table-column type="selection" width="46" />
+          <el-table-column v-if="isVisible('id')" prop="id" label="ID" width="80" />
+          <el-table-column v-if="isVisible('user')" :label="T('User')" width="140">
+            <template #default="{ row }">
+              <span v-if="row.user_id" class="xc-pill xc-pill--neutral">
+                {{ allUsers?.find(u => u.id === row.user_id)?.username }}
+              </span>
+            </template>
+          </el-table-column>
+          <el-table-column v-if="isVisible('peer_id')" prop="peer_id" :label="T('Peer')" min-width="160">
+            <template #default="{ row }">
+              <span class="xc-mono">{{ row.peer_id || '' }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column v-if="isVisible('created_at')" prop="created_at" :label="T('CreatedAt')" width="170" />
+          <el-table-column v-if="isVisible('expire')" :label="`${T('ExpireTime')} (${T('Second')})`" width="170">
+            <template #default="{ row }">
+              <span class="xc-pill" :class="expired(row) && row.expire ? 'xc-pill--neutral' : 'xc-pill--success'">
+                {{ row.expire ? row.expire : T('Forever') }}
+              </span>
+            </template>
+          </el-table-column>
+          <el-table-column :label="T('Actions')" width="90" fixed="right" align="right">
+            <template #default="{ row }">
+              <el-button link type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
+            </template>
+          </el-table-column>
+          <template #empty>
+            <el-empty :image-size="72" :description="T('NoData')" />
           </template>
-        </el-table-column>
-        <el-table-column :label="T('Actions')" align="center" width="400">
-          <template #default="{row}">
-            <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
-          </template>
-        </el-table-column>
-      </el-table>
-    </el-card>
-    <el-card class="list-page" shadow="hover">
-      <el-pagination background
-                     layout="prev, pager, next, sizes, jumper"
-                     :page-sizes="[10,20,50,100]"
-                     v-model:page-size="listQuery.page_size"
-                     v-model:current-page="listQuery.page"
-                     :total="listRes.total">
-      </el-pagination>
-    </el-card>
+        </el-table>
+      </div>
+      <div v-if="listRes.total" class="xc-pagination">
+        <el-pagination
+          layout="prev, pager, next, sizes, jumper"
+          :page-sizes="[10,20,50,100]"
+          v-model:page-size="listQuery.page_size"
+          v-model:current-page="listQuery.page"
+          :total="listRes.total"
+        />
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
-  import { onActivated, onMounted, ref, watch, reactive } from 'vue'
+  import PageHeader from '@/components/PageHeader.vue'
+  import XcSearchBar from '@/components/XcSearchBar.vue'
+  import XcColumns from '@/components/XcColumns.vue'
+  import { useColumnSetting } from '@/composables/useColumnSetting'
+  import { computed, onActivated, onMounted, watch } from 'vue'
   import { loadAllUsers } from '@/global'
   import { T } from '@/utils/i18n'
-  import { remove, list, batchDelete } from '@/api/share_record'
-  import { ElMessage, ElMessageBox } from 'element-plus'
+  import { Refresh } from '@element-plus/icons'
   import { useRepositories } from '@/views/share_record/index'
 
   const { allUsers, getAllUsers } = loadAllUsers()
@@ -81,17 +106,31 @@
   watch(() => listQuery.page, getList)
 
   watch(() => listQuery.page_size, handlerQuery)
+
+  // 搜索栏（后端支持按用户过滤）
+  const searchItems = computed(() => [
+    {
+      key: 'user_id',
+      label: 'User',
+      type: 'select',
+      width: 180,
+      options: (allUsers.value || []).map(u => ({ label: u.username, value: u.id })),
+    },
+  ])
+  const onReset = () => {
+    handlerQuery()
+  }
+
+  // 列设置
+  const { columns, isVisible } = useColumnSetting('audit-share', [
+    { key: 'id', label: 'ID' },
+    { key: 'user', label: 'User' },
+    { key: 'peer_id', label: 'Peer' },
+    { key: 'created_at', label: 'CreatedAt' },
+    { key: 'expire', label: 'ExpireTime' },
+  ])
+
   const handleSelectionChange = (val) => {
     multipleSelection.value = val
   }
-
-
 </script>
-
-<style scoped lang="scss">
-.list-query .el-select {
-  --el-select-width: 160px;
-}
-
-
-</style>

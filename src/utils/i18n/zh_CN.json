@@ -216,7 +216,7 @@
     "One": "目录条目"
   },
   "GroupManage": {
-    "One": "用户组"
+    "One": "群组管理"
   },
   "UserManage": {
     "One": "用户管理"
@@ -676,5 +676,110 @@
   },
   "BackToDashboard": {
     "One": "返回工作台"
+  },
+  "AdminConsole": {
+    "One": "管理后台"
+  },
+  "OrgManage": {
+    "One": "用户与群组"
+  },
+  "AuditCenter": {
+    "One": "审计中心"
+  },
+  "SystemSettings": {
+    "One": "系统设置"
+  },
+  "BaseConfig": {
+    "One": "基础配置"
+  },
+  "ServerConfig": {
+    "One": "服务端配置"
+  },
+  "IdServer": {
+    "One": "ID 服务器"
+  },
+  "RelayServer": {
+    "One": "中继服务器"
+  },
+  "ApiServer": {
+    "One": "API 服务地址"
+  },
+  "Key": {
+    "One": "公钥"
+  },
+  "WebClient": {
+    "One": "Web 客户端"
+  },
+  "AdminTitle": {
+    "One": "后台标题"
+  },
+  "MemberRoleHint": {
+    "One": "勾选要加入的成员，并指定其在群内的身份"
+  },
+  "GroupRoleAdmin": {
+    "One": "群内管理员"
+  },
+  "GroupRoleMember": {
+    "One": "普通成员"
+  },
+  "NoMemberCandidates": {
+    "One": "所有用户都已在该群组中"
+  },
+  "SelectedCount": {
+    "One": "已选 {param} 人"
+  },
+  "StrayEmptyHint": {
+    "One": "没有待处理的游离设备"
+  },
+  "OnlineRate": {
+    "One": "设备在线率"
+  },
+  "FleetStatus": {
+    "One": "设备台账概况"
+  },
+  "Online": {
+    "One": "在线"
+  },
+  "Offline": {
+    "One": "离线"
+  },
+  "Reset": {
+    "One": "重置"
+  },
+  "Collapse": {
+    "One": "收起"
+  },
+  "Expand": {
+    "One": "展开"
+  },
+  "ColumnSetting": {
+    "One": "列设置"
+  },
+  "BatchDisable": {
+    "One": "批量禁用"
+  },
+  "Disable": {
+    "One": "禁用"
+  },
+  "Enable": {
+    "One": "启用"
+  },
+  "Enabled": {
+    "One": "已启用"
+  },
+  "Disabled": {
+    "One": "已禁用"
+  },
+  "Expired": {
+    "One": "已过期"
+  },
+  "SelectedItems": {
+    "One": "已选 {param} 项"
+  },
+  "NoMatchingData": {
+    "One": "没有找到匹配的结果"
+  },
+  "OperationFail": {
+    "One": "操作失败"
   }
 }

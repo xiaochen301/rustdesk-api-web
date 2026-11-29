@@ -51,6 +51,6 @@
 }
 
 .app-main {
-  padding: 16px;
+  padding: 20px;
 }
 </style>

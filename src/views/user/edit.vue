@@ -20,12 +20,6 @@
           ></el-option>
         </el-select>
       </el-form-item>
-      <el-form-item :label="T('IsAdmin')" prop="is_admin">
-        <el-switch v-model="form.is_admin"
-                   :active-value="true"
-                   :inactive-value="false"
-        ></el-switch>
-      </el-form-item>
       <el-form-item :label="T('UserType')" prop="type">
         <el-radio-group v-model="form.type">
           <el-radio :value="1">{{ T('UserTypeNormal') }}</el-radio>

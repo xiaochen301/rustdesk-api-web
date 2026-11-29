@@ -35,7 +35,7 @@
       .nf-code {
         font-size: 64px;
         font-weight: 700;
-        color: var(--xc-primary, #2563eb);
+        color: var(--xc-primary, #5D87FF);
         line-height: 1;
         margin-bottom: 16px;
       }

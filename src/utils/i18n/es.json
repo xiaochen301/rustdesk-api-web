@@ -531,5 +531,116 @@
   },
   "Remark": {
     "One": "Remark"
+  },
+  "AdminConsole": {
+    "One": "Consola de administración"
+  },
+  "OrgManage": {
+    "One": "Usuarios y grupos"
+  },
+  "AuditCenter": {
+    "One": "Centro de auditoría"
+  },
+  "SystemSettings": {
+    "One": "Ajustes del sistema"
+  },
+  "BaseConfig": {
+    "One": "Configuración básica"
+  },
+  "ServerConfig": {
+    "One": "Configuración del servidor"
+  },
+  "IdServer": {
+    "One": "Servidor ID"
+  },
+  "RelayServer": {
+    "One": "Servidor de relay"
+  },
+  "ApiServer": {
+    "One": "Servidor API"
+  },
+  "Key": {
+    "One": "Clave pública"
+  },
+  "WebClient": {
+    "One": "Cliente web"
+  },
+  "AdminTitle": {
+    "One": "Título de la consola"
+  },
+  "StrayPeer": {
+    "One": "Dispositivos sin asignar"
+  },
+  "MemberRoleHint": {
+    "One": "Selecciona miembros y asigna su rol"
+  },
+  "GroupRoleAdmin": {
+    "One": "Admin del grupo"
+  },
+  "GroupRoleMember": {
+    "One": "Miembro"
+  },
+  "NoMemberCandidates": {
+    "One": "Todos los usuarios ya están en este grupo"
+  },
+  "SelectedCount": {
+    "One": "{param} seleccionados"
+  },
+  "StrayEmptyHint": {
+    "One": "No hay dispositivos sin asignar"
+  },
+  "OnlineRate": {
+    "One": "Tasa de dispositivos en línea"
+  },
+  "FleetStatus": {
+    "One": "Resumen de dispositivos"
+  },
+  "Online": {
+    "One": "En línea"
+  },
+  "Offline": {
+    "One": "Sin conexión"
+  },
+  "Dashboard": {
+    "One": "Panel"
+  },
+  "Reset": {
+    "One": "Restablecer"
+  },
+  "Collapse": {
+    "One": "Contraer"
+  },
+  "Expand": {
+    "One": "Expandir"
+  },
+  "ColumnSetting": {
+    "One": "Configuración de columnas"
+  },
+  "BatchDisable": {
+    "One": "Deshabilitar seleccionados"
+  },
+  "Disable": {
+    "One": "Deshabilitar"
+  },
+  "Enable": {
+    "One": "Habilitar"
+  },
+  "Enabled": {
+    "One": "Habilitado"
+  },
+  "Disabled": {
+    "One": "Deshabilitado"
+  },
+  "Expired": {
+    "One": "Expirado"
+  },
+  "SelectedItems": {
+    "One": "Seleccionados: {param}"
+  },
+  "NoMatchingData": {
+    "One": "No se encontraron resultados"
+  },
+  "OperationFail": {
+    "One": "Operación fallida"
   }
 }

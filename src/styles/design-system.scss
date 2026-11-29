@@ -6,27 +6,27 @@
 
 :root {
   // ---------- 品牌色 ----------
-  --xc-primary: #2563eb;
-  --xc-primary-hover: #1d4ed8;
-  --xc-primary-active: #1e40af;
-  --xc-primary-bg: #eff6ff;          // 选中/浅底
-  --xc-primary-bg-hover: #dbeafe;
-  --xc-primary-border: #bfdbfe;
+  --xc-primary: #5D87FF;
+  --xc-primary-hover: #8DABFF;
+  --xc-primary-active: #4A6CCC;
+  --xc-primary-bg: #EEF3FF;          // 选中/浅底
+  --xc-primary-bg-hover: #DEE7FF;
+  --xc-primary-border: #CEDBFF;
 
   // ---------- 中性色 ----------
-  --xc-bg-app: #f5f7fa;              // 页面底色
+  --xc-bg-app: #fafbfc;              // 页面底色
   --xc-bg-surface: #ffffff;          // 卡片/内容表面
   --xc-bg-subtle: #f9fafb;           // 次级表面（表头/工具条）
-  --xc-bg-hover: #f3f4f6;            // 悬浮态
+  --xc-bg-hover: #edeff0;            // 悬浮态
 
-  --xc-text-1: #111827;              // 主文本
-  --xc-text-2: #4b5563;              // 次文本
-  --xc-text-3: #9ca3af;              // 弱文本/占位
+  --xc-text-1: #323251;              // 主文本
+  --xc-text-2: #4d5875;              // 次文本
+  --xc-text-3: #64718f;              // 弱文本/占位（WCAG AA ≥4.5:1，2026-10-07 修正）
   --xc-text-inverse: #ffffff;
 
-  --xc-border: #e5e7eb;              // 常规边框
-  --xc-border-light: #f3f4f6;        // 浅分隔线
-  --xc-border-strong: #d1d5db;       // 强边框（hover/滚动条）
+  --xc-border: #e2e8ee;              // 常规边框
+  --xc-border-light: #f2f4f5;        // 浅分隔线
+  --xc-border-strong: #dbdfe1;       // 强边框（hover/滚动条）
 
   // ---------- 语义色 ----------
   --xc-success: #16a34a;
@@ -56,13 +56,14 @@
   // ============================================================
   // Element Plus 变量覆盖
   // ============================================================
+  --el-font-weight-primary: 400;      // 按钮去粗感（对齐 Art）
   --el-color-primary: var(--xc-primary);
-  --el-color-primary-light-3: #5b8def;
-  --el-color-primary-light-5: #8ab0f4;
-  --el-color-primary-light-7: #b9d0f9;
-  --el-color-primary-light-8: #d1e0fb;
-  --el-color-primary-light-9: #eaf0fd;
-  --el-color-primary-dark-2: #1d4ed8;
+  --el-color-primary-light-3: #8DABFF;
+  --el-color-primary-light-5: #AEC3FF;
+  --el-color-primary-light-7: #CEDBFF;
+  --el-color-primary-light-8: #DEE7FF;
+  --el-color-primary-light-9: #EEF3FF;
+  --el-color-primary-dark-2: #4A6CCC;
 
   --el-color-success: var(--xc-success);
   --el-color-success-light-9: var(--xc-success-bg);
@@ -313,12 +314,12 @@ body {
 // ============================================================
 html.dark {
   // ---------- 品牌色 ----------
-  --xc-primary: #3b82f6;
-  --xc-primary-hover: #60a5fa;
-  --xc-primary-active: #93c5fd;
-  --xc-primary-bg: rgba(59, 130, 246, 0.15);
-  --xc-primary-bg-hover: rgba(59, 130, 246, 0.25);
-  --xc-primary-border: rgba(59, 130, 246, 0.38);
+  --xc-primary: #5D87FF;
+  --xc-primary-hover: #8DABFF;
+  --xc-primary-active: #4A6CCC;
+  --xc-primary-bg: rgba(93, 135, 255, 0.16);
+  --xc-primary-bg-hover: rgba(93, 135, 255, 0.26);
+  --xc-primary-border: rgba(93, 135, 255, 0.40);
 
   // ---------- 中性色 ----------
   --xc-bg-app: #0f1115;
@@ -328,7 +329,7 @@ html.dark {
 
   --xc-text-1: #e5e7eb;
   --xc-text-2: #9ca3af;
-  --xc-text-3: #6b7280;
+  --xc-text-3: #8b93a5;
   --xc-text-inverse: #111827;
 
   --xc-border: #2a2f38;
@@ -351,12 +352,12 @@ html.dark {
 
   // ---------- Element Plus 覆盖（暗色）----------
   --el-color-primary: var(--xc-primary);
-  --el-color-primary-light-3: #60a5fa;
-  --el-color-primary-light-5: #3b82f6;
-  --el-color-primary-light-7: rgba(59, 130, 246, 0.38);
-  --el-color-primary-light-8: rgba(59, 130, 246, 0.26);
-  --el-color-primary-light-9: rgba(59, 130, 246, 0.15);
-  --el-color-primary-dark-2: #2563eb;
+  --el-color-primary-light-3: #8DABFF;
+  --el-color-primary-light-5: rgba(93, 135, 255, 0.6);
+  --el-color-primary-light-7: rgba(93, 135, 255, 0.38);
+  --el-color-primary-light-8: rgba(93, 135, 255, 0.26);
+  --el-color-primary-light-9: rgba(93, 135, 255, 0.15);
+  --el-color-primary-dark-2: #4A6CCC;
 
   --el-color-success: var(--xc-success);
   --el-color-success-light-9: var(--xc-success-bg);

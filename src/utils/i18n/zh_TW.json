@@ -547,5 +547,116 @@
   },
   "Remark": {
     "One": "備註"
+  },
+  "AdminConsole": {
+    "One": "管理後台"
+  },
+  "OrgManage": {
+    "One": "使用者與群組"
+  },
+  "AuditCenter": {
+    "One": "稽核中心"
+  },
+  "SystemSettings": {
+    "One": "系統設定"
+  },
+  "BaseConfig": {
+    "One": "基礎設定"
+  },
+  "ServerConfig": {
+    "One": "伺服器設定"
+  },
+  "IdServer": {
+    "One": "ID 伺服器"
+  },
+  "RelayServer": {
+    "One": "中繼伺服器"
+  },
+  "ApiServer": {
+    "One": "API 服務位址"
+  },
+  "Key": {
+    "One": "公鑰"
+  },
+  "WebClient": {
+    "One": "Web 客戶端"
+  },
+  "AdminTitle": {
+    "One": "後台標題"
+  },
+  "StrayPeer": {
+    "One": "遊離裝置"
+  },
+  "MemberRoleHint": {
+    "One": "勾選要加入的成員，並指定其在群內的身分"
+  },
+  "GroupRoleAdmin": {
+    "One": "群內管理員"
+  },
+  "GroupRoleMember": {
+    "One": "一般成員"
+  },
+  "NoMemberCandidates": {
+    "One": "所有使用者都已在該群組中"
+  },
+  "SelectedCount": {
+    "One": "已選 {param} 人"
+  },
+  "StrayEmptyHint": {
+    "One": "沒有待處理的遊離裝置"
+  },
+  "OnlineRate": {
+    "One": "裝置上線率"
+  },
+  "FleetStatus": {
+    "One": "裝置帳務概況"
+  },
+  "Online": {
+    "One": "線上"
+  },
+  "Offline": {
+    "One": "離線"
+  },
+  "Dashboard": {
+    "One": "儀表板"
+  },
+  "Reset": {
+    "One": "重設"
+  },
+  "Collapse": {
+    "One": "收合"
+  },
+  "Expand": {
+    "One": "展開"
+  },
+  "ColumnSetting": {
+    "One": "欄位設定"
+  },
+  "BatchDisable": {
+    "One": "批次停用"
+  },
+  "Disable": {
+    "One": "停用"
+  },
+  "Enable": {
+    "One": "啟用"
+  },
+  "Enabled": {
+    "One": "已啟用"
+  },
+  "Disabled": {
+    "One": "已停用"
+  },
+  "Expired": {
+    "One": "已過期"
+  },
+  "SelectedItems": {
+    "One": "已選 {param} 項"
+  },
+  "NoMatchingData": {
+    "One": "沒有找到符合的結果"
+  },
+  "OperationFail": {
+    "One": "操作失敗"
   }
 }

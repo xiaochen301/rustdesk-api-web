@@ -1,39 +1,56 @@
 <template>
   <div>
-    <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="60px">
-        <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button @click="getList">{{ T('Refresh') }}</el-button>
-        </el-form-item>
-      </el-form>
-    </el-card>
-    <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading">
-        <el-table-column prop="row_id" label="ID" align="center" width="80"/>
-        <el-table-column prop="id" :label="T('PeerId')" align="center" width="150"/>
-        <el-table-column prop="hostname" :label="T('Hostname')" align="center"/>
-        <el-table-column prop="os" :label="T('Os')" align="center"/>
-        <el-table-column prop="version" :label="T('Version')" align="center" width="90"/>
-        <el-table-column :label="T('LastOnlineTime')" align="center" width="160">
-          <template #default="{row}">{{ formatTime(row.last_online_time) }}</template>
-        </el-table-column>
-        <el-table-column :label="T('Actions')" align="center" width="120" fixed="right">
-          <template #default="{row}">
-            <el-button link type="primary" @click="toAdopt(row)">{{ T('Adopt') }}</el-button>
+    <PageHeader />
+
+    <div class="xc-panel xc-list">
+      <div class="xc-toolbar">
+        <div class="xc-toolbar__left"></div>
+        <div class="xc-toolbar__right">
+          <el-tooltip :content="T('Refresh')" placement="top">
+            <el-button circle text @click="getList">
+              <el-icon :size="16"><Refresh /></el-icon>
+            </el-button>
+          </el-tooltip>
+        </div>
+      </div>
+      <div class="xc-list__body">
+        <el-table class="xc-table" :data="listRes.list" v-loading="listRes.loading">
+          <el-table-column prop="id" :label="T('PeerId')" width="150" />
+          <el-table-column prop="hostname" :label="T('Hostname')" min-width="180" show-overflow-tooltip />
+          <el-table-column prop="os" :label="T('Os')" width="160" show-overflow-tooltip />
+          <el-table-column prop="version" :label="T('Version')" width="100" />
+          <el-table-column :label="T('LastOnlineTime')" width="140">
+            <template #default="{ row }">
+              <span v-if="row.last_online_time" class="xc-cell-sub">{{ timeAgo(row.last_online_time * 1000) }}</span>
+              <span v-else>—</span>
+            </template>
+          </el-table-column>
+          <el-table-column :label="T('Actions')" width="110" fixed="right" align="right">
+            <template #default="{ row }">
+              <el-button link type="primary" @click="toAdopt(row)">{{ T('Adopt') }}</el-button>
+            </template>
+          </el-table-column>
+          <template #empty>
+            <el-empty :description="T('StrayEmptyHint')" :image-size="64">
+              <template #image>
+                <el-icon :size="64" style="color: var(--xc-text-3); opacity: 0.5"><Monitor /></el-icon>
+              </template>
+              <el-button type="primary" @click="getList">{{ T('Refresh') }}</el-button>
+            </el-empty>
           </template>
-        </el-table-column>
-      </el-table>
-    </el-card>
-    <el-card class="list-page" shadow="hover">
-      <el-pagination background
-                     layout="prev, pager, next, sizes, jumper"
-                     :page-sizes="[10,20,50,100]"
-                     v-model:page-size="listQuery.page_size"
-                     v-model:current-page="listQuery.page"
-                     :total="listRes.total">
-      </el-pagination>
-    </el-card>
+        </el-table>
+      </div>
+      <div v-if="listRes.total" class="xc-pagination">
+        <el-pagination
+          layout="prev, pager, next, sizes, jumper"
+          :page-sizes="[10,20,50,100]"
+          v-model:page-size="listQuery.page_size"
+          v-model:current-page="listQuery.page"
+          :total="listRes.total"
+        />
+      </div>
+    </div>
+
     <el-dialog v-model="adoptVisible" :title="T('Adopt')" width="520">
       <el-form label-width="100px">
         <el-form-item :label="T('PeerId')">
@@ -59,11 +76,14 @@
 </template>
 
 <script setup>
+  import PageHeader from '@/components/PageHeader.vue'
+  import { Monitor, Refresh } from '@element-plus/icons'
   import { onMounted, reactive, ref, watch } from 'vue'
   import { strayList, adopt } from '@/api/peer'
   import { list as userList } from '@/api/user'
   import { ElMessage } from 'element-plus'
   import { T } from '@/utils/i18n'
+  import { timeAgo } from '@/utils/time'
 
   const listRes = reactive({
     list: [], total: 0, loading: false,
@@ -91,13 +111,6 @@
   }
   watch(() => listQuery.page, getList)
   watch(() => listQuery.page_size, handlerQuery)
-
-  const formatTime = (t) => {
-    if (!t) return '-'
-    const d = new Date(t * 1000)
-    const p = (n) => (n < 10 ? '0' + n : n)
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`
-  }
 
   // 托管用户列表（收编目标，仅 type=2 可选）
   const managedUsers = ref([])
@@ -139,5 +152,4 @@
 </script>
 
 <style scoped lang="scss">
-
 </style>

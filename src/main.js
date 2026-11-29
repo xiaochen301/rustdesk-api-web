@@ -10,6 +10,7 @@ import '@/permission'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import '@/styles/style.scss'
 import '@/styles/design-system.scss'
+import '@/styles/console.scss'
 import * as ElementIcons from '@element-plus/icons'
 
 // XC: chunk 加载失败自恢复——部署新版本后旧页面引用的 chunk 已失效时触发；

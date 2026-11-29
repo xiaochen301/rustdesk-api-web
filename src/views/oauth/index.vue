@@ -1,40 +1,55 @@
 <template>
   <div>
-    <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="80px">
-        <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
-        </el-form-item>
-      </el-form>
-    </el-card>
-    <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading">
-        <el-table-column prop="id" label="ID" align="center"/>
-        <el-table-column prop="op" :label="T('IdP')" align="center"/>
-        <el-table-column prop="oauth_type" :label="T('Type')" align="center"/>
-        <el-table-column prop="auto_register" :label="T('AutoRegister')" align="center"/>
-        <el-table-column prop="pkce_enable" :label="T('PkceEnable')" align="center"/>
-        <el-table-column prop="pkce_method" :label="T('PkceMethod')" align="center"/>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
-        <el-table-column prop="updated_at" :label="T('UpdatedAt')" align="center"/>
-        <el-table-column :label="T('Actions')" align="center">
-          <template #default="{row}">
-            <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
-            <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
+    <PageHeader>
+      <template #actions>
+        <el-button type="primary" @click="toAdd">{{ T('Add') }}</el-button>
+      </template>
+    </PageHeader>
+
+    <div class="xc-panel xc-list">
+      <div class="xc-toolbar">
+        <div class="xc-toolbar__left"></div>
+        <div class="xc-toolbar__right">
+          <el-tooltip :content="T('Refresh')" placement="top">
+            <el-button circle text @click="getList">
+              <el-icon :size="16"><Refresh /></el-icon>
+            </el-button>
+          </el-tooltip>
+          <XcColumns :columns="columns" />
+        </div>
+      </div>
+      <div class="xc-list__body">
+        <el-table class="xc-table" :data="listRes.list" v-loading="listRes.loading">
+          <el-table-column v-if="isVisible('id')" prop="id" label="ID" width="70" />
+          <el-table-column v-if="isVisible('op')" prop="op" :label="T('IdP')" min-width="130" show-overflow-tooltip />
+          <el-table-column v-if="isVisible('oauth_type')" prop="oauth_type" :label="T('Type')" width="110" />
+          <el-table-column v-if="isVisible('auto_register')" prop="auto_register" :label="T('AutoRegister')" width="110" />
+          <el-table-column v-if="isVisible('pkce_enable')" prop="pkce_enable" :label="T('PkceEnable')" width="110" />
+          <el-table-column v-if="isVisible('pkce_method')" prop="pkce_method" :label="T('PkceMethod')" width="120" />
+          <el-table-column v-if="isVisible('created_at')" prop="created_at" :label="T('CreatedAt')" width="170" />
+          <el-table-column v-if="isVisible('updated_at')" prop="updated_at" :label="T('UpdatedAt')" width="170" />
+          <el-table-column :label="T('Actions')" width="140" fixed="right" align="right">
+            <template #default="{ row }">
+              <el-button link type="primary" @click="toEdit(row)">{{ T('Edit') }}</el-button>
+              <el-button link type="danger" style="margin-left: 10px" @click="del(row)">{{ T('Delete') }}</el-button>
+            </template>
+          </el-table-column>
+          <template #empty>
+            <el-empty :image-size="72" :description="T('NoData')" />
           </template>
-        </el-table-column>
-      </el-table>
-    </el-card>
-    <el-card class="list-page" shadow="hover">
-      <el-pagination background
-                     layout="prev, pager, next, sizes, jumper"
-                     :page-sizes="[10,20,50,100]"
-                     v-model:page-size="listQuery.page_size"
-                     v-model:current-page="listQuery.page"
-                     :total="listRes.total">
-      </el-pagination>
-    </el-card>
+        </el-table>
+      </div>
+      <div v-if="listRes.total" class="xc-pagination">
+        <el-pagination
+          layout="prev, pager, next, sizes, jumper"
+          :page-sizes="[10,20,50,100]"
+          v-model:page-size="listQuery.page_size"
+          v-model:current-page="listQuery.page"
+          :total="listRes.total"
+        />
+      </div>
+    </div>
+
     <el-dialog v-model="formVisible" :title="!formData.id?T('Create') :T('Update')" width="800">
       <el-form class="dialog-form" ref="form" :model="formData" :rules="rules" label-width="120px">
         <el-form-item label="Type" prop="oauth_type">
@@ -101,13 +116,16 @@
 </template>
 
 <script setup>
+  import PageHeader from '@/components/PageHeader.vue'
+  import XcColumns from '@/components/XcColumns.vue'
+  import { useColumnSetting } from '@/composables/useColumnSetting'
   import { onMounted, reactive, watch, ref, onActivated } from 'vue'
   import { list, create, update, detail, remove } from '@/api/oauth'
   import { ElMessage, ElMessageBox } from 'element-plus'
   import { T } from '@/utils/i18n'
   import { handleClipboard } from '@/utils/clipboard'
   import { useAppStore } from '@/store/app'
-  import { CopyDocument } from '@element-plus/icons'
+  import { CopyDocument, Refresh } from '@element-plus/icons'
 
   const app = useAppStore()
 
@@ -144,6 +162,18 @@
       listQuery.page = 1
     }
   }
+
+  // 列设置
+  const { columns, isVisible } = useColumnSetting('settings-oauth', [
+    { key: 'id', label: 'ID' },
+    { key: 'op', label: 'IdP' },
+    { key: 'oauth_type', label: 'Type' },
+    { key: 'auto_register', label: 'AutoRegister' },
+    { key: 'pkce_enable', label: 'PkceEnable' },
+    { key: 'pkce_method', label: 'PkceMethod' },
+    { key: 'created_at', label: 'CreatedAt' },
+    { key: 'updated_at', label: 'UpdatedAt' },
+  ])
 
   const del = async (row) => {
     const cf = await ElMessageBox.confirm(T('Confirm?', { param: T('Delete') }), {
@@ -250,9 +280,7 @@
       getList()
     }
   }
-
 </script>
 
 <style scoped lang="scss">
-
 </style>

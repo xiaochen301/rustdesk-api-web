@@ -534,5 +534,116 @@
   },
   "Remark": {
     "One": "Remarque"
+  },
+  "AdminConsole": {
+    "One": "Console admin"
+  },
+  "OrgManage": {
+    "One": "Utilisateurs et groupes"
+  },
+  "AuditCenter": {
+    "One": "Centre d’audit"
+  },
+  "SystemSettings": {
+    "One": "Paramètres système"
+  },
+  "BaseConfig": {
+    "One": "Configuration de base"
+  },
+  "ServerConfig": {
+    "One": "Configuration serveur"
+  },
+  "IdServer": {
+    "One": "Serveur ID"
+  },
+  "RelayServer": {
+    "One": "Serveur relais"
+  },
+  "ApiServer": {
+    "One": "Serveur API"
+  },
+  "Key": {
+    "One": "Clé publique"
+  },
+  "WebClient": {
+    "One": "Client Web"
+  },
+  "AdminTitle": {
+    "One": "Titre de la console"
+  },
+  "StrayPeer": {
+    "One": "Appareils non attribués"
+  },
+  "MemberRoleHint": {
+    "One": "Sélectionnez des membres et définissez leur rôle"
+  },
+  "GroupRoleAdmin": {
+    "One": "Admin du groupe"
+  },
+  "GroupRoleMember": {
+    "One": "Membre"
+  },
+  "NoMemberCandidates": {
+    "One": "Tous les utilisateurs sont déjà dans ce groupe"
+  },
+  "SelectedCount": {
+    "One": "{param} sélectionné(s)"
+  },
+  "StrayEmptyHint": {
+    "One": "Aucun appareil non attribué"
+  },
+  "OnlineRate": {
+    "One": "Taux de disponibilité"
+  },
+  "FleetStatus": {
+    "One": "Aperçu du parc"
+  },
+  "Online": {
+    "One": "En ligne"
+  },
+  "Offline": {
+    "One": "Hors ligne"
+  },
+  "Dashboard": {
+    "One": "Tableau de bord"
+  },
+  "Reset": {
+    "One": "Réinitialiser"
+  },
+  "Collapse": {
+    "One": "Réduire"
+  },
+  "Expand": {
+    "One": "Développer"
+  },
+  "ColumnSetting": {
+    "One": "Paramètres des colonnes"
+  },
+  "BatchDisable": {
+    "One": "Désactiver la sélection"
+  },
+  "Disable": {
+    "One": "Désactiver"
+  },
+  "Enable": {
+    "One": "Activer"
+  },
+  "Enabled": {
+    "One": "Activé"
+  },
+  "Disabled": {
+    "One": "Désactivé"
+  },
+  "Expired": {
+    "One": "Expiré"
+  },
+  "SelectedItems": {
+    "One": "Sélectionnés : {param}"
+  },
+  "NoMatchingData": {
+    "One": "Aucun résultat trouvé"
+  },
+  "OperationFail": {
+    "One": "Échec de l'opération"
   }
 }

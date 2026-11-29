@@ -34,32 +34,25 @@ const constantRoutes = [
   },
 ]
 export const asyncRoutes = [
-  // {
-  //   path: '/',
-  //   name: 'Index',
-  //   redirect: '/Home',
-  //   meta: { title: '首页', icon: 'house' },
-  //   component: () => import('@/layout/index.vue'),
-  //   children: [
-  //     {
-  //       path: '/Home',
-  //       name: 'Home',
-  //       meta: { title: '首页', icon: 'house' },
-  //       component: () => import('@/views/index/index.vue'),
-  //     },
-  //
-  //   ],
-  // },
-  // XC: 首屏工作台（登录落地页）+ 根路径重定向
+  // XC: 根路径重定向（Root 须具名，否则 filterRoute 会将其丢弃）
   {
     path: '/',
+    name: 'Root',
     redirect: '/dashboard',
     meta: { hide: true },
   },
+
+  // ============================================================
+  // XC: 信息架构（XC-RD-PLAN-002 第 4 章定稿）——
+  // 顶层 5 功能域：工作台 / 用户与群组 / 游离设备 / 审计中心 / 系统设置；
+  // 三处功能域使用真二级菜单承载子功能；全站不再有页面内导航标签栏。
+  // ============================================================
+
+  // 工作台（单页；壳路由不带 title，面包屑取自叶子）
   {
     path: '/dashboard',
     name: 'Dashboard',
-    meta: { title: 'Dashboard', icon: 'HomeFilled' },
+    meta: { hide: true },
     component: () => import('@/layout/index.vue'),
     children: [
       {
@@ -70,6 +63,111 @@ export const asyncRoutes = [
       },
     ],
   },
+
+  // 用户与群组（分组：用户管理 / 群组管理）
+  {
+    path: '/admin/org',
+    name: 'AdminOrg',
+    redirect: '/admin/org/user',
+    meta: { title: 'OrgManage', icon: 'User' },
+    component: () => import('@/layout/index.vue'),
+    children: [
+      {
+        path: 'user',
+        name: 'AdminOrgUser',
+        meta: { title: 'UserManage', icon: 'UserFilled' },
+        component: () => import('@/views/user/index.vue'),
+      },
+      {
+        path: 'group',
+        name: 'AdminOrgGroup',
+        meta: { title: 'GroupManage', icon: 'Avatar' },
+        component: () => import('@/views/group/index.vue'),
+      },
+    ],
+  },
+
+  // 游离设备（单页；壳路由不带 title）
+  {
+    path: '/admin/stray',
+    name: 'StrayPeerShell',
+    meta: { hide: true },
+    component: () => import('@/layout/index.vue'),
+    children: [
+      {
+        path: '',
+        name: 'StrayPeer',
+        meta: { title: 'StrayPeer', icon: 'Warning' },
+        component: () => import('@/views/peer/stray.vue'),
+      },
+    ],
+  },
+
+  // 审计中心（分组：登录 / 连接 / 文件 / 分享）
+  {
+    path: '/admin/audit',
+    name: 'AdminAudit',
+    redirect: '/admin/audit/login',
+    meta: { title: 'AuditCenter', icon: 'Tickets' },
+    component: () => import('@/layout/index.vue'),
+    children: [
+      {
+        path: 'login',
+        name: 'AdminAuditLogin',
+        meta: { title: 'LoginLog', icon: 'List' },
+        component: () => import('@/views/login/log.vue'),
+      },
+      {
+        path: 'conn',
+        name: 'AdminAuditConn',
+        meta: { title: 'AuditConnLog', icon: 'Connection' },
+        component: () => import('@/views/audit/connList.vue'),
+      },
+      {
+        path: 'file',
+        name: 'AdminAuditFile',
+        meta: { title: 'AuditFileLog', icon: 'Document' },
+        component: () => import('@/views/audit/fileList.vue'),
+      },
+      {
+        path: 'share',
+        name: 'AdminAuditShare',
+        meta: { title: 'ShareRecord', icon: 'Share' },
+        component: () => import('@/views/share_record/index.vue'),
+      },
+    ],
+  },
+
+  // 系统设置（分组：基础配置 / OAuth 管理 / 服务端配置）
+  {
+    path: '/admin/settings',
+    name: 'AdminSettings',
+    redirect: '/admin/settings/base',
+    meta: { title: 'SystemSettings', icon: 'Tools' },
+    component: () => import('@/layout/index.vue'),
+    children: [
+      {
+        path: 'base',
+        name: 'AdminSettingsBase',
+        meta: { title: 'BaseConfig', icon: 'Setting' },
+        component: () => import('@/views/admin/settings/base.vue'),
+      },
+      {
+        path: 'oauth',
+        name: 'AdminSettingsOauth',
+        meta: { title: 'OauthManage', icon: 'Key' },
+        component: () => import('@/views/oauth/index.vue'),
+      },
+      {
+        path: 'command',
+        name: 'AdminSettingsCommand',
+        meta: { title: 'ServerConfig', icon: 'Monitor' },
+        component: () => import('@/views/rustdesk/control.vue'),
+      },
+    ],
+  },
+
+  // 普通用户域（保持现状）
   {
     path: '/my',
     name: 'My',
@@ -121,43 +219,14 @@ export const asyncRoutes = [
       },
     ],
   },
+
+  // /user 仅承载不进菜单的功能页（hide: true），供页面间跳转
   {
     path: '/user',
     name: 'User',
-    redirect: '/user/index',
-    meta: { title: 'System', icon: 'Setting' },
+    meta: { hide: true },
     component: () => import('@/layout/index.vue'),
     children: [
-      {
-        path: 'peer',
-        name: 'Peer',
-        meta: { title: 'PeerManage', icon: 'Monitor' /*keepAlive: true*/ },
-        component: () => import('@/views/peer/index.vue'),
-      },
-      {
-        path: 'group',
-        name: 'UserGroup',
-        meta: { title: 'GroupManage', icon: 'ChatRound' /*keepAlive: true*/ },
-        component: () => import('@/views/group/index.vue'),
-      },
-      {
-        path: 'stray',
-        name: 'StrayPeer',
-        meta: { title: 'StrayPeer', icon: 'Warning' /*keepAlive: true*/ },
-        component: () => import('@/views/peer/stray.vue'),
-      },
-      {
-        path: 'deviceGroup',
-        name: 'DeviceGroup',
-        meta: { title: 'DeviceGroupManage', icon: 'ChatRound', hide: true /*keepAlive: true*/ },
-        component: () => import('@/views/group/deviceGroupList.vue'),
-      },
-      {
-        path: 'index',
-        name: 'UserList',
-        meta: { title: 'UserManage', icon: 'User' /*keepAlive: true*/ },
-        component: () => import('@/views/user/index.vue'),
-      },
       {
         path: 'add',
         name: 'UserAdd',
@@ -171,69 +240,35 @@ export const asyncRoutes = [
         component: () => import('@/views/user/edit.vue'),
       },
       {
-        path: 'addressBookName',
-        name: 'UserAddressBookName',
-        meta: { title: 'AddressBookNameManage', icon: 'Collection' /*keepAlive: true*/ },
-        component: () => import('@/views/address_book/collection.vue'),
+        path: 'tag',
+        name: 'UserTag',
+        meta: { title: 'TagsManage', hide: true },
+        component: () => import('@/views/tag/index.vue'),
       },
       {
         path: 'addressBook',
         name: 'UserAddressBook',
-        meta: { title: 'AddressBookManage', icon: 'Notebook' /*keepAlive: true*/ },
+        meta: { title: 'AddressBookManage', hide: true },
         component: () => import('@/views/address_book/index.vue'),
       },
       {
-        path: 'tag',
-        name: 'UserTag',
-        meta: { title: 'TagsManage', icon: 'CollectionTag', hide: true /*keepAlive: true*/ },
-        component: () => import('@/views/tag/index.vue'),
+        path: 'addressBookName',
+        name: 'UserAddressBookName',
+        meta: { title: 'AddressBookNameManage', hide: true },
+        component: () => import('@/views/address_book/collection.vue'),
       },
       {
-        path: '/oauth',
-        name: 'Oauth',
-        meta: { title: 'OauthManage', icon: 'Link' /*keepAlive: true*/ },
-        component: () => import('@/views/oauth/index.vue'),
-      },
-      {
-        path: '/userToken',
+        path: 'userToken',
         name: 'UserToken',
-        meta: { title: 'UserToken', icon: 'Ticket', hide: true /*keepAlive: true*/ },
+        meta: { title: 'UserToken', hide: true },
         component: () => import('@/views/user/token.vue'),
-      },
-      {
-        path: '/loginLog',
-        name: 'LoginLog',
-        meta: { title: 'LoginLog', icon: 'List' /*keepAlive: true*/ },
-        component: () => import('@/views/login/log.vue'),
-      },
-      {
-        path: '/auditConn',
-        name: 'AuditConn',
-        meta: { title: 'AuditConnLog', icon: 'Tickets' /*keepAlive: true*/ },
-        component: () => import('@/views/audit/connList.vue'),
-      },
-      {
-        path: '/auditFile',
-        name: 'AuditFile',
-        meta: { title: 'AuditFileLog', icon: 'Files' /*keepAlive: true*/ },
-        component: () => import('@/views/audit/fileList.vue'),
-      },
-      {
-        path: '/shareRecord',
-        name: 'ShareRecord',
-        meta: { title: 'ShareRecord', icon: 'Share' /*keepAlive: true*/ },
-        component: () => import('@/views/share_record/index.vue'),
-      },
-      {
-        path: '/serverCmd',
-        name: 'ServerCmd',
-        meta: { title: 'ServerCmd', icon: 'Tools' /*keepAlive: true*/ },
-        component: () => import('@/views/rustdesk/control.vue'),
       },
     ],
   },
 ]
 export const lastRoutes = [
+  // 旧路径兜底：/admin 直达用户管理（书签兼容）
+  { path: '/admin', redirect: '/admin/org/user', meta: { hide: true } },
   { path: '/:catchAll(.*)', redirect: '/404', meta: { hide: true } },
 ]
 
@@ -252,4 +287,3 @@ router.onError((error) => {
     }
   }
 })
-

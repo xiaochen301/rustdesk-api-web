@@ -56,7 +56,4 @@
 
 </script>
 <style scoped lang="scss">
-.simple-card{
-  width: 500px;
-}
 </style>

@@ -534,6 +534,116 @@
   },
   "Remark": {
     "One": "Примечание"
+  },
+  "AdminConsole": {
+    "One": "Админ-консоль"
+  },
+  "OrgManage": {
+    "One": "Пользователи и группы"
+  },
+  "AuditCenter": {
+    "One": "Центр аудита"
+  },
+  "SystemSettings": {
+    "One": "Системные настройки"
+  },
+  "BaseConfig": {
+    "One": "Базовые настройки"
+  },
+  "ServerConfig": {
+    "One": "Настройка сервера"
+  },
+  "IdServer": {
+    "One": "ID-сервер"
+  },
+  "RelayServer": {
+    "One": "Релей-сервер"
+  },
+  "ApiServer": {
+    "One": "API-сервер"
+  },
+  "Key": {
+    "One": "Открытый ключ"
+  },
+  "WebClient": {
+    "One": "Веб-клиент"
+  },
+  "AdminTitle": {
+    "One": "Заголовок консоли"
+  },
+  "StrayPeer": {
+    "One": "Неназначенные устройства"
+  },
+  "MemberRoleHint": {
+    "One": "Выберите участников и укажите их роль"
+  },
+  "GroupRoleAdmin": {
+    "One": "Администратор группы"
+  },
+  "GroupRoleMember": {
+    "One": "Участник"
+  },
+  "NoMemberCandidates": {
+    "One": "Все пользователи уже в этой группе"
+  },
+  "SelectedCount": {
+    "One": "Выбрано: {param}"
+  },
+  "StrayEmptyHint": {
+    "One": "Нет неназначенных устройств"
+  },
+  "OnlineRate": {
+    "One": "Доля устройств в сети"
+  },
+  "FleetStatus": {
+    "One": "Обзор парка устройств"
+  },
+  "Online": {
+    "One": "В сети"
+  },
+  "Offline": {
+    "One": "Не в сети"
+  },
+  "Dashboard": {
+    "One": "Панель"
+  },
+  "Reset": {
+    "One": "Сброс"
+  },
+  "Collapse": {
+    "One": "Свернуть"
+  },
+  "Expand": {
+    "One": "Развернуть"
+  },
+  "ColumnSetting": {
+    "One": "Настройки столбцов"
+  },
+  "BatchDisable": {
+    "One": "Отключить выбранные"
+  },
+  "Disable": {
+    "One": "Отключить"
+  },
+  "Enable": {
+    "One": "Включить"
+  },
+  "Enabled": {
+    "One": "Включено"
+  },
+  "Disabled": {
+    "One": "Отключено"
+  },
+  "Expired": {
+    "One": "Истёк"
+  },
+  "SelectedItems": {
+    "One": "Выбрано: {param}"
+  },
+  "NoMatchingData": {
+    "One": "Совпадений не найдено"
+  },
+  "OperationFail": {
+    "One": "Операция не удалась"
   }
 }
-

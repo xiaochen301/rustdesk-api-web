@@ -1,0 +1,477 @@
+/* ============================================================
+   XC 控制台版式
+   ------------------------------------------------------------
+   v2（XC-RD-PLAN-002 §5.2 列表页统一配方）：
+     骨架 = 页头 → 搜索卡 → 表格卡（工具条 + 表格 + 分页）
+   v1（历史兼容段，见第 7 节）：隐藏功能页与 /my 域仍在使用，
+     待后续批次统一迁移后清除。
+   规则：颜色全走 --xc-* / --el-* 变量（亮暗自动适配）；
+         无斑马纹；表头浅底；行高标准 44px / 对象化 56px。
+   ============================================================ */
+
+/* ---------- 1. 面板与搜索卡（v2） ---------- */
+
+.xc-panel {
+  background: var(--xc-bg-surface);
+  border: 1px solid var(--xc-border);
+  border-radius: var(--xc-radius-lg);
+  box-shadow: var(--xc-shadow-sm);
+}
+
+.xc-search {
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.xc-search__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+}
+
+.xc-search__fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  min-width: 0;
+}
+
+.xc-search__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.xc-search__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--xc-text-2);
+  white-space: nowrap;
+}
+
+.xc-search__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* ---------- 2. 表格卡与工具条（v2） ---------- */
+
+.xc-list {
+  margin-bottom: 16px;
+}
+
+.xc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--xc-border-light);
+}
+
+.xc-toolbar__left,
+.xc-toolbar__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.xc-toolbar__count {
+  font-size: 12px;
+  color: var(--xc-text-2);
+}
+
+.xc-list__body {
+  padding: 0 18px;
+}
+
+/* ---------- 3. 表格（v2） ---------- */
+
+.xc-table.el-table {
+  --el-table-border-color: var(--xc-border-light);
+  --el-table-header-bg-color: var(--xc-bg-subtle);
+  --el-table-header-text-color: var(--xc-text-2);
+  --el-table-row-hover-bg-color: var(--xc-bg-hover);
+  background: transparent;
+  font-size: 14px;
+}
+
+/* 表头：浅底、44px、13px/600 */
+.xc-table.el-table th.el-table__cell {
+  height: 44px;
+  padding: 0;
+  background: var(--xc-bg-subtle);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--xc-text-2);
+  border-bottom: 1px solid var(--xc-border);
+}
+
+/* 数据行：标准 44px */
+.xc-table.el-table td.el-table__cell {
+  padding: 0;
+  height: 44px;
+  color: var(--xc-text-1);
+  border-bottom: 1px solid var(--xc-border-light);
+}
+
+/* 对象化行（双行内容）：56px，用于含富单元格的表格 */
+.xc-table--rich.el-table td.el-table__cell {
+  height: 56px;
+}
+
+.xc-table.el-table tbody tr:last-child td.el-table__cell {
+  border-bottom: none;
+}
+
+/* 无竖线 */
+.xc-table.el-table--border .el-table__cell,
+.xc-table.el-table--inner-border::after {
+  border-right: none;
+}
+
+.xc-table .el-table__inner-wrapper::before {
+  display: none;
+}
+
+/* 单元格禁止断行；宽度不足由横向滚动承载 */
+.xc-table .cell {
+  white-space: nowrap;
+}
+
+.xc-table .el-table__empty-block {
+  min-height: 200px;
+}
+
+/* ---------- 4. 单元格内容（v2） ---------- */
+
+.xc-cell-main {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--xc-text-1);
+  line-height: 1.3;
+}
+
+.xc-cell-sub {
+  font-size: 12px;
+  color: var(--xc-text-3);
+  line-height: 1.4;
+  margin-top: 1px;
+}
+
+.xc-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--xc-text-2);
+}
+
+/* ---------- 5. 状态胶囊（v2） ---------- */
+
+.xc-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--xc-radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.xc-pill--success { background: var(--xc-success-bg); color: var(--xc-success); }
+.xc-pill--warning { background: var(--xc-warning-bg); color: var(--xc-warning); }
+.xc-pill--danger { background: var(--xc-danger-bg); color: var(--xc-danger); }
+.xc-pill--info { background: var(--xc-primary-bg); color: var(--xc-primary); }
+.xc-pill--neutral { background: var(--xc-bg-hover); color: var(--xc-text-2); }
+
+/* 圆点状态（跨版本共用） */
+.xc-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+  flex: none;
+}
+
+.xc-dot--on { background: var(--xc-success); }
+.xc-dot--off { background: var(--xc-text-3); opacity: 0.5; }
+.xc-dot--warn { background: var(--xc-warning); }
+.xc-dot--danger { background: var(--xc-danger); }
+
+.xc-state {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--xc-text-2);
+}
+
+.xc-state--on { color: var(--xc-success); }
+.xc-state--off { color: var(--xc-text-3); }
+
+/* ---------- 6. 分页（v2） ---------- */
+
+.xc-pagination {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 18px;
+  border-top: 1px solid var(--xc-border-light);
+}
+
+.xc-pagination .el-pagination {
+  padding: 0;
+}
+
+.xc-pagination .el-pagination button.btn-prev,
+.xc-pagination .el-pagination button.btn-next {
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid var(--xc-border);
+  border-radius: var(--xc-radius-sm);
+  background: transparent;
+  color: var(--xc-text-2);
+}
+
+.xc-pagination .el-pagination .el-pager li {
+  min-width: 32px;
+  height: 32px;
+  line-height: 30px;
+  border: 1px solid var(--xc-border);
+  border-radius: var(--xc-radius-sm);
+  background: transparent;
+  color: var(--xc-text-2);
+  margin: 0 3px;
+}
+
+.xc-pagination .el-pagination .el-pager li.is-active {
+  background: var(--xc-primary);
+  border-color: var(--xc-primary);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.xc-pagination .el-pagination .el-pager li:hover:not(.is-active) {
+  border-color: var(--xc-primary);
+  color: var(--xc-primary);
+}
+
+/* ---------- 7. 旧版兼容段（v1） ----------
+   隐藏功能页（tag / address_book / user-token / peer/index 等）
+   与 /my 域仍在使用；待后续批次迁移后清除。 */
+
+.el-card.list-query,
+.el-card.list-body,
+.el-card.list-page {
+  border: none;
+  box-shadow: none;
+  background: var(--xc-bg-surface);
+  border-radius: 0;
+}
+
+.el-card.list-query {
+  border-radius: var(--xc-radius-lg) var(--xc-radius-lg) 0 0;
+  background: var(--xc-bg-surface);
+  border: 1px solid var(--xc-border);
+  border-bottom: none;
+  padding: 14px 18px;
+  box-shadow: var(--xc-shadow-sm);
+}
+
+.el-card.list-body {
+  margin: 0;
+  padding: 0 18px;
+  border-left: 1px solid var(--xc-border);
+  border-right: 1px solid var(--xc-border);
+}
+
+.el-card.list-page {
+  border-radius: 0 0 var(--xc-radius-lg) var(--xc-radius-lg);
+  border: 1px solid var(--xc-border);
+  border-top: 1px solid var(--xc-border-light);
+  padding: 10px 18px;
+  box-shadow: var(--xc-shadow-sm);
+}
+
+.list-query .el-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.list-query .el-form-item {
+  margin: 0;
+}
+
+.list-query .el-form-item__label {
+  padding-right: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--xc-text-3);
+  line-height: 22px;
+}
+
+.list-query .el-form-item:last-child {
+  margin-left: auto;
+}
+
+.list-query .el-select {
+  --el-select-width: 168px;
+}
+
+.list-query .el-input {
+  --el-input-width: 200px;
+}
+
+.list-body .el-table {
+  --el-table-border-color: var(--xc-border-light);
+  --el-table-header-bg-color: transparent;
+  --el-table-row-hover-bg-color: var(--xc-bg-hover);
+  background: transparent;
+  font-size: 13px;
+}
+
+.list-body .el-table th.el-table__cell {
+  height: 38px;
+  padding: 0;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--xc-text-3);
+  border-bottom: 1px solid var(--xc-border);
+}
+
+.list-body .el-table td.el-table__cell {
+  padding: 0;
+  height: 44px;
+  color: var(--xc-text-1);
+  border-bottom: 1px solid var(--xc-border-light);
+}
+
+.list-body .el-table tbody tr:last-child td.el-table__cell {
+  border-bottom: none;
+}
+
+.list-body .el-table--border .el-table__cell,
+.list-body .el-table--inner-border::after {
+  border-right: none;
+}
+
+.list-body .el-table__inner-wrapper::before {
+  display: none;
+}
+
+.list-body .el-table__empty-block {
+  min-height: 180px;
+}
+
+.list-body .el-table .cell {
+  white-space: nowrap;
+}
+
+.list-body .el-empty {
+  padding: 40px 20px;
+}
+
+.list-body .el-empty__description {
+  margin-top: 12px;
+}
+
+.list-body .el-empty__extra {
+  margin-top: 16px;
+}
+
+.list-page .el-pagination {
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.list-page .el-pagination button,
+.list-page .el-pagination .el-pager li {
+  background: transparent;
+  border-radius: var(--xc-radius-sm);
+}
+
+/* ---------- 8. 成员选择器（group 页使用） ---------- */
+
+.member-picker {
+  border: 1px solid var(--xc-border);
+  border-radius: var(--xc-radius);
+  overflow: hidden;
+}
+
+.member-picker__head,
+.member-picker__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--xc-bg-subtle);
+}
+
+.member-picker__head { border-bottom: 1px solid var(--xc-border-light); }
+.member-picker__foot { border-top: 1px solid var(--xc-border-light); }
+
+.member-picker__title { font-size: 13px; font-weight: 600; }
+.member-picker__hint,
+.member-picker__count { font-size: 12px; color: var(--xc-text-3); }
+
+.member-picker__list { max-height: 220px; overflow-y: auto; }
+
+.member-picker__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--xc-border-light);
+}
+
+.member-picker__row:last-child { border-bottom: none; }
+.member-picker__row:hover { background: var(--xc-bg-hover); }
+
+.member-picker__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.member-picker__nick { color: var(--xc-text-3); font-size: 12px; }
+.member-picker__role { width: 132px; flex: none; }
+
+/* ---------- 9. 暗态覆盖 ---------- */
+
+html.dark {
+  .el-card.list-query,
+  .el-card.list-body,
+  .el-card.list-page {
+    background: var(--xc-bg-surface);
+  }
+
+  .el-card.list-query,
+  .el-card.list-page {
+    border-color: var(--xc-border);
+  }
+
+  .member-picker__head,
+  .member-picker__foot {
+    background: var(--xc-bg-subtle);
+  }
+
+  /* 复选框描边提亮一档（暗色下更易辨认） */
+  .el-checkbox__inner {
+    border-color: var(--xc-border-strong);
+  }
+}

@@ -517,5 +517,116 @@
   },
   "Remark": {
     "One": "비고"
+  },
+  "AdminConsole": {
+    "One": "관리 콘솔"
+  },
+  "OrgManage": {
+    "One": "사용자 및 그룹"
+  },
+  "AuditCenter": {
+    "One": "감사 센터"
+  },
+  "SystemSettings": {
+    "One": "시스템 설정"
+  },
+  "BaseConfig": {
+    "One": "기본 설정"
+  },
+  "ServerConfig": {
+    "One": "서버 설정"
+  },
+  "IdServer": {
+    "One": "ID 서버"
+  },
+  "RelayServer": {
+    "One": "릴레이 서버"
+  },
+  "ApiServer": {
+    "One": "API 서버"
+  },
+  "Key": {
+    "One": "공개 키"
+  },
+  "WebClient": {
+    "One": "웹 클라이언트"
+  },
+  "AdminTitle": {
+    "One": "콘솔 제목"
+  },
+  "StrayPeer": {
+    "One": "미배정 장치"
+  },
+  "MemberRoleHint": {
+    "One": "구성원을 선택하고 그룹 내 역할을 지정"
+  },
+  "GroupRoleAdmin": {
+    "One": "그룹 관리자"
+  },
+  "GroupRoleMember": {
+    "One": "일반 구성원"
+  },
+  "NoMemberCandidates": {
+    "One": "모든 사용자가 이미 이 그룹에 있습니다"
+  },
+  "SelectedCount": {
+    "One": "{param}명 선택"
+  },
+  "StrayEmptyHint": {
+    "One": "처리할 미배정 장치가 없습니다"
+  },
+  "OnlineRate": {
+    "One": "장치 온라인률"
+  },
+  "FleetStatus": {
+    "One": "장치 현황"
+  },
+  "Online": {
+    "One": "온라인"
+  },
+  "Offline": {
+    "One": "오프라인"
+  },
+  "Dashboard": {
+    "One": "대시보드"
+  },
+  "Reset": {
+    "One": "초기화"
+  },
+  "Collapse": {
+    "One": "접기"
+  },
+  "Expand": {
+    "One": "펼치기"
+  },
+  "ColumnSetting": {
+    "One": "열 설정"
+  },
+  "BatchDisable": {
+    "One": "선택 비활성화"
+  },
+  "Disable": {
+    "One": "비활성화"
+  },
+  "Enable": {
+    "One": "활성화"
+  },
+  "Enabled": {
+    "One": "활성화됨"
+  },
+  "Disabled": {
+    "One": "비활성화됨"
+  },
+  "Expired": {
+    "One": "만료됨"
+  },
+  "SelectedItems": {
+    "One": "{param}개 선택됨"
+  },
+  "NoMatchingData": {
+    "One": "일치하는 결과가 없습니다"
+  },
+  "OperationFail": {
+    "One": "작업 실패"
   }
 }

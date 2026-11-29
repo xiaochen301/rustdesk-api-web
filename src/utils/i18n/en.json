@@ -216,7 +216,7 @@
     "One": "Directory Entries"
   },
   "GroupManage": {
-    "One": "User Groups"
+    "One": "Group Management"
   },
   "UserManage": {
     "One": "Users"
@@ -660,5 +660,110 @@
   },
   "BackToDashboard": {
     "One": "Back to Dashboard"
+  },
+  "AdminConsole": {
+    "One": "Admin Console"
+  },
+  "OrgManage": {
+    "One": "Users & Groups"
+  },
+  "AuditCenter": {
+    "One": "Audit Center"
+  },
+  "SystemSettings": {
+    "One": "System Settings"
+  },
+  "BaseConfig": {
+    "One": "Base Config"
+  },
+  "ServerConfig": {
+    "One": "Server Config"
+  },
+  "IdServer": {
+    "One": "ID Server"
+  },
+  "RelayServer": {
+    "One": "Relay Server"
+  },
+  "ApiServer": {
+    "One": "API Server"
+  },
+  "Key": {
+    "One": "Public Key"
+  },
+  "WebClient": {
+    "One": "Web Client"
+  },
+  "AdminTitle": {
+    "One": "Console Title"
+  },
+  "MemberRoleHint": {
+    "One": "Select members and assign their role in the group"
+  },
+  "GroupRoleAdmin": {
+    "One": "Group Admin"
+  },
+  "GroupRoleMember": {
+    "One": "Member"
+  },
+  "NoMemberCandidates": {
+    "One": "All users are already in this group"
+  },
+  "SelectedCount": {
+    "One": "{param} selected"
+  },
+  "StrayEmptyHint": {
+    "One": "No unassigned devices to handle"
+  },
+  "OnlineRate": {
+    "One": "Device Online Rate"
+  },
+  "FleetStatus": {
+    "One": "Fleet Overview"
+  },
+  "Online": {
+    "One": "Online"
+  },
+  "Offline": {
+    "One": "Offline"
+  },
+  "Reset": {
+    "One": "Reset"
+  },
+  "Collapse": {
+    "One": "Collapse"
+  },
+  "Expand": {
+    "One": "Expand"
+  },
+  "ColumnSetting": {
+    "One": "Column Settings"
+  },
+  "BatchDisable": {
+    "One": "Disable Selected"
+  },
+  "Disable": {
+    "One": "Disable"
+  },
+  "Enable": {
+    "One": "Enable"
+  },
+  "Enabled": {
+    "One": "Enabled"
+  },
+  "Disabled": {
+    "One": "Disabled"
+  },
+  "Expired": {
+    "One": "Expired"
+  },
+  "SelectedItems": {
+    "One": "Selected: {param}"
+  },
+  "NoMatchingData": {
+    "One": "No matching results found"
+  },
+  "OperationFail": {
+    "One": "Operation failed"
   }
 }
